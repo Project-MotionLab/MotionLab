@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MotionLab.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <Color x:Key="Logo">#2c84e0</Color>
+
+
+            <Style TargetType="ContentPage" ApplyToDerivedTypes="True">
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#ffffff, Dark=#222222}"/>
+                <Setter Property="Shell.NavBarIsVisible" Value="False"/>
+            </Style>
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="{AppThemeBinding Light=#111111, Dark=#f0f0f0}"/>
+                <Setter Property="FontSize" Value="15"/>
+            </Style>
+            <Style x:Key="MutedLabel" TargetType="Label">
+                <Setter Property="TextColor" Value="{AppThemeBinding Light=#555555, Dark=#aaaaaa}"/>
+                <Setter Property="FontSize" Value="13"/>
+            </Style>
+            <Style x:Key="H1" TargetType="Label">
+                <Setter Property="FontSize" Value="24"/><Setter Property="FontAttributes" Value="Bold"/>
+            </Style>
+            <Style TargetType="Entry">
+                <Setter Property="TextColor" Value="{AppThemeBinding Light=#111111, Dark=#f0f0f0}"/>
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#ffffff, Dark=#444444}"/>
+                <Setter Property="HeightRequest" Value="42"/>
+            </Style>
+            <Style TargetType="RadioButton">
+                <Setter Property="TextColor" Value="{AppThemeBinding Light=#111111, Dark=#f0f0f0}"/>
+            </Style>
+            <Style x:Key="Card" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#ffffff, Dark=#333333}"/>
+                <Setter Property="Stroke" Value="{AppThemeBinding Light=#dddddd, Dark=#444444}"/>
+                <Setter Property="StrokeThickness" Value="1"/>
+                <Setter Property="StrokeShape" Value="RoundRectangle 10"/>
+                <Setter Property="Padding" Value="12"/>
+            </Style>
+            <Style x:Key="PrimaryButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource Logo}"/>
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="CornerRadius" Value="6"/>
+                <Setter Property="HeightRequest" Value="46"/>
+            </Style>
+            <Style x:Key="GrayButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#dddddd, Dark=#444444}"/>
+                <Setter Property="TextColor" Value="{AppThemeBinding Light=#111111, Dark=#f0f0f0}"/>
+                <Setter Property="CornerRadius" Value="6"/>
+                <Setter Property="HeightRequest" Value="46"/>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

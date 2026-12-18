@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:pages="clr-namespace:MotionLab.Pages"
+       x:Class="MotionLab.AppShell"
+       FlyoutBehavior="Flyout"
+       FlyoutBackgroundColor="{AppThemeBinding Light=#ffffff, Dark=#222222}"
+       Shell.NavBarIsVisible="False">
+
+    <Shell.FlyoutHeader>
+        <Grid BackgroundColor="{AppThemeBinding Light=#2c84e0, Dark=#1b5fa8}" Padding="16,40,16,16">
+            <Label Text="MOTION LAB" TextColor="White" FontSize="22" FontAttributes="Bold"/>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <ShellContent Title="Startscreen" FlyoutItemIsVisible="False" Route="Splash" ContentTemplate="{DataTemplate pages:SplashPage}"/>
+    <ShellContent Title="Homepage" Route="Home" ContentTemplate="{DataTemplate pages:HomePage}"/>
+    <ShellContent Title="Intervallaufnahme" Route="Interval" ContentTemplate="{DataTemplate pages:IntervalPage}"/>
+    <ShellContent Title="Simulation" Route="Simulation" ContentTemplate="{DataTemplate pages:SimulationPage}"/>
+    <ShellContent Title="Lizenz" Route="License" ContentTemplate="{DataTemplate pages:LicensePage}"/>
+
+    <!-- Theme-Button (Beispiel) -->
+    <Shell.FlyoutFooter>
+        <Border Style="{StaticResource Card}" Margin="12" StrokeShape="RoundRectangle 20">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Theme-Button" FontAttributes="Bold"/>
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                    <Label Text="☀" FontSize="22" VerticalOptions="Center"/>
+                    <Switch x:Name="ThemeSwitch" OnColor="{StaticResource Logo}" Toggled="OnThemeToggled"/>
+                    <Label Text="☾" FontSize="22" VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </Shell.FlyoutFooter>
+</Shell>

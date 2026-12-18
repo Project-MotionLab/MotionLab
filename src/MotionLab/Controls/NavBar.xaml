@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MotionLab.Controls.NavBar">
+    <Grid BackgroundColor="{AppThemeBinding Light=#2c84e0, Dark=#1b5fa8}" HeightRequest="56" Padding="16,0">
+        <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+            <Image Source="logo_white.png" HeightRequest="28" WidthRequest="28" VerticalOptions="Center"/>
+            <Label Text="MOTION LAB" TextColor="White" FontSize="22" FontAttributes="Bold" VerticalOptions="Center"/>
+        </HorizontalStackLayout>
+        <Label Text="☰" TextColor="White" FontSize="28" HorizontalOptions="End" VerticalOptions="Center">
+            <Label.GestureRecognizers><TapGestureRecognizer Tapped="OnMenuTapped"/></Label.GestureRecognizers>
+        </Label>
+    </Grid>
+</ContentView>

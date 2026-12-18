@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ctrl="clr-namespace:MotionLab.Controls"
+             x:Class="MotionLab.Pages.SimulationPage">
+    <Grid RowDefinitions="Auto,*">
+        <ctrl:NavBar/>
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20" Spacing="14">
+                <HorizontalStackLayout Spacing="14">
+                    <Label Text="Simulation" Style="{StaticResource H1}" VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+
+                <Grid ColumnDefinitions="*,120,30" ColumnSpacing="8">
+                    <Label Text="Fallhöhe (h):" VerticalOptions="Center"/>
+                    <Entry Grid.Column="1" Text="2.0" Keyboard="Numeric"/>
+                    <Label Grid.Column="2" Text="m" VerticalOptions="Center"/>
+                </Grid>
+                <Grid ColumnDefinitions="*,120,30" ColumnSpacing="8">
+                    <Label Text="Restitutionskoeffizient (e):" VerticalOptions="Center"/>
+                    <Entry x:Name="EEntry" Grid.Column="1" Text="0.88" Keyboard="Numeric"/>
+                </Grid>
+
+
+                <Label Text="Ball:" FontAttributes="Bold"/>
+                <Picker x:Name="BallPicker" Title="Ball wählen"
+                        TextColor="{AppThemeBinding Light=#111111, Dark=#f0f0f0}"
+                        TitleColor="{AppThemeBinding Light=#555555, Dark=#aaaaaa}"/>
+
+                <Label Text="Untergrund:" FontAttributes="Bold"/>
+                <Picker x:Name="SurfacePicker" Title="Untergrund wählen"
+                        TextColor="{AppThemeBinding Light=#111111, Dark=#f0f0f0}"
+                        TitleColor="{AppThemeBinding Light=#555555, Dark=#aaaaaa}"/>
+
+                <Button Text="▶  Simulation laden" Style="{StaticResource PrimaryButton}"/>
+                <Slider Minimum="0" Maximum="100" Value="45" MinimumTrackColor="{StaticResource Logo}" ThumbColor="{StaticResource Logo}"/>
+
+                <Border Style="{StaticResource Card}" BackgroundColor="{AppThemeBinding Light=#eeeeee, Dark=#333333}" Padding="0,10">
+                    <Grid ColumnDefinitions="*,Auto,*,Auto,*">
+                        <VerticalStackLayout HorizontalOptions="Center">
+                            <Label Text="Zeit" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            <Label Text="1.25 s" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                        <BoxView Grid.Column="1" WidthRequest="1" Color="{AppThemeBinding Light=#555555, Dark=#aaaaaa}"/>
+                        <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+                            <Label Text="Höhe" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            <Label Text="0.64 m" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                        <BoxView Grid.Column="3" WidthRequest="1" Color="{AppThemeBinding Light=#555555, Dark=#aaaaaa}"/>
+                        <VerticalStackLayout Grid.Column="4" HorizontalOptions="Center">
+                            <Label Text="Sprünge" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            <Label Text="2" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Platzhalter für Animation / Diagramm -->
+                <GraphicsView x:Name="BounceView" HeightRequest="90"/>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

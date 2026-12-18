@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ctrl="clr-namespace:MotionLab.Controls"
+             x:Class="MotionLab.Pages.IntervalPage">
+    <Grid RowDefinitions="Auto,*">
+        <ctrl:NavBar/>
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20" Spacing="14">
+                <HorizontalStackLayout Spacing="14">
+                    <Label Text="Intervallaufnahme" Style="{StaticResource H1}" VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+
+                <Grid ColumnDefinitions="*,110,40" ColumnSpacing="8">
+                    <Label Text="Zeitabstand zwischen Fotos:" VerticalOptions="Center"/>
+                    <Entry x:Name="IntervalEntry" Grid.Column="1" Text="1000" Keyboard="Numeric"/>
+                    <Label Grid.Column="2" Text="ms" VerticalOptions="Center"/>
+                </Grid>
+                <Grid ColumnDefinitions="*,110,40" ColumnSpacing="8">
+                    <Label Text="Max. Speicherplatz:" VerticalOptions="Center"/>
+                    <Entry x:Name="MaxStorageEntry" Grid.Column="1" Text="500" Keyboard="Numeric"/>
+                    <Label Grid.Column="2" Text="MB" VerticalOptions="Center"/>
+                </Grid>
+
+                <Border Style="{StaticResource Card}" BackgroundColor="{AppThemeBinding Light=#e3f0fd, Dark=#2a3b52}" Stroke="{AppThemeBinding Light=#e3f0fd, Dark=#2a3b52}">
+                    <Grid ColumnDefinitions="*,70" ColumnSpacing="10">
+                        <VerticalStackLayout>
+                            <HorizontalStackLayout Spacing="8">
+                                <Label Text="ⓘ" TextColor="{StaticResource Logo}" FontSize="20"/>
+                                <Label Text="Anleitung" FontAttributes="Bold"/>
+                            </HorizontalStackLayout>
+                            <Label Text="Halte das Handy möglichst gerade und parallel zum Geschehen." Style="{StaticResource MutedLabel}"/>
+                        </VerticalStackLayout>
+                        <Border Grid.Column="1" WidthRequest="40" HeightRequest="70" StrokeThickness="2"
+                                Stroke="{AppThemeBinding Light=#111111, Dark=#f0f0f0}" StrokeShape="RoundRectangle 6" BackgroundColor="Transparent"/>
+                    </Grid>
+                </Border>
+
+                <Label Text="Speicherort der Fotos:"/>
+                <Border Style="{StaticResource Card}" Padding="10,0" StrokeShape="RoundRectangle 6">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnPickFolderTapped"/>
+                    </Border.GestureRecognizers>
+                    <Label x:Name="FolderLabel" Text="📁 DCIM / MotionLab" VerticalOptions="Center"
+                           MinimumHeightRequest="44" VerticalTextAlignment="Center" LineBreakMode="MiddleTruncation"/>
+                </Border>
+
+                <Button x:Name="StartButton" Text="▶  Starten (in 5 s)" Style="{StaticResource PrimaryButton}" Clicked="OnStartClicked"/>
+                <Button x:Name="StopButton" Text="■  Stoppen" Style="{StaticResource GrayButton}" Clicked="OnStopClicked" IsEnabled="False"/>
+
+                <Label x:Name="StatusLabel" Text="Bereit" Style="{StaticResource MutedLabel}" HorizontalOptions="Center"/>
+
+                <Border Style="{StaticResource Card}" BackgroundColor="{AppThemeBinding Light=#eeeeee, Dark=#333333}" Padding="12,10">
+                    <Grid ColumnDefinitions="Auto,*">
+                        <Label Text="Formel:" FontAttributes="Bold" VerticalOptions="Center"/>
+                        <Label Grid.Column="1" Text="s = ½ · g · t²" FontSize="17" FontAttributes="Italic"
+                               HorizontalOptions="End" VerticalOptions="Center"/>
+                    </Grid>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

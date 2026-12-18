@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ctrl="clr-namespace:MotionLab.Controls"
+             x:Class="MotionLab.Pages.LicensePage">
+    <Grid RowDefinitions="Auto,*">
+        <ctrl:NavBar/>
+        <Grid Grid.Row="1" RowDefinitions="Auto,*,Auto" Padding="20" RowSpacing="14">
+            <VerticalStackLayout Spacing="14">
+                <HorizontalStackLayout Spacing="14">
+                    <Label Text="Lizenz" Style="{StaticResource H1}" VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+                <Label Text="Motion Lab – Lizenzinformation"/>
+                <Label Text="Diese Anwendung ist unter der MIT-Lizenz veröffentlicht. Du darfst sie frei verwenden, modifizieren und weitergeben, solange der Urheberrechtshinweis erhalten bleibt."
+                       FontSize="16" LineBreakMode="WordWrap"/>
+            </VerticalStackLayout>
+            <BoxView Grid.Row="1" HeightRequest="1" Color="{AppThemeBinding Light=#dddddd, Dark=#444444}" VerticalOptions="End"/>
+            <Button Grid.Row="2" Text="←  Zurück zur Startseite" Style="{StaticResource GrayButton}" Clicked="OnBackClicked"/>
+        </Grid>
+    </Grid>
+</ContentPage>
